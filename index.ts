@@ -1,4 +1,4 @@
-import { createServer, IncomingMessage, ServerResponse } from "node:http";
+import { createServer, IncomingMessage, ServerResponse } from "http";
 
 const server = createServer((req: IncomingMessage, res: ServerResponse) => {
   if (req.url === "/" && req.method === "GET") {

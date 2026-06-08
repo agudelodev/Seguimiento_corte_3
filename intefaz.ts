@@ -1,4 +1,17 @@
-import { createServer, IncomingMessage, ServerResponse } from "http";
+declare function require(moduleName: string): any;
+
+interface IncomingMessage {
+  method?: string;
+  url?: string;
+  on(event: string, listener: (...args: any[]) => void): this;
+}
+
+interface ServerResponse {
+  writeHead(statusCode: number, headers: Record<string, string>): void;
+  end(data?: string): void;
+}
+
+const { createServer } = require("http");
 
 interface Estudiante {
   id: string;
@@ -11,7 +24,7 @@ const estudiantes: Estudiante[] = [];
 const parseBody = (req: IncomingMessage): Promise<string> => {
   return new Promise((resolve, reject) => {
     let body = "";
-    req.on("data", (chunk) => {
+    req.on("data", (chunk: { toString: () => string; }) => {
       body += chunk.toString();
     });
     req.on("end", () => resolve(body));
